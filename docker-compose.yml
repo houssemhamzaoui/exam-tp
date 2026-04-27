@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-exam-tp
+    networks:
+      - exam-tp-net
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: examtpdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-exam-tp-data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin-exam-tp
+    networks:
+      - exam-tp-net
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+    ports:
+      - "8082:80"
+    depends_on:
+      - mysql
+
+networks:
+  exam-tp-net:
+    driver: bridge
+
+volumes:
+  mysql-exam-tp-data:
